@@ -1,0 +1,325 @@
+{
+  "version": "1.0",
+  "generated": "2026-03-25",
+  "description": "Contextual mapping of all tools, MCP servers, and skill frameworks into functional workspaces. Used by AI Systems Explorer for context filtering and by .cursorrules for workspace switching.",
+
+  "workspaces": {
+
+    "web-design-ui": {
+      "name": "Web Design & UI/UX",
+      "triggerKeyword": "Switch to Design Mode",
+      "description": "Styling, components, assets, mockups, visual design, responsive layouts",
+      "primary": [
+        { "id": "stitch", "type": "mcp", "name": "Stitch (Google)", "role": "AI mockup and UI prototype generation via MCP" },
+        { "id": "nano-banana", "type": "skill", "name": "Nano Banana", "role": "Image generation, icons, patterns, diagrams via Gemini" },
+        { "id": "ui-ux-pro-max", "type": "skill", "name": "UI/UX Pro Max", "role": "Production-grade UI patterns, accessibility, design tokens" },
+        { "id": "twentyfirst-dev", "type": "platform", "name": "21st.dev", "role": "Component library and Agents SDK for deployment" },
+        { "id": "figma", "type": "mcp", "name": "Figma MCP", "role": "Read designs, create diagrams, Code Connect mappings" },
+        { "id": "design-pipeline", "type": "workflow", "name": "Design & UI Pipeline", "role": "Stitch → Nano Banana → UI/UX Pro Max → 21st.dev" }
+      ],
+      "secondary": [
+        { "id": "context7", "type": "mcp", "name": "Context7", "role": "Live docs for React, Tailwind, CSS, component libraries" },
+        { "id": "anthropic-frontend", "type": "skill", "name": "Anthropic Skills: frontend-design", "role": "Production frontend interfaces" },
+        { "id": "anthropic-artifacts", "type": "skill", "name": "Anthropic Skills: web-artifacts-builder", "role": "Multi-component React/Tailwind/shadcn artifacts" },
+        { "id": "anthropic-theme", "type": "skill", "name": "Anthropic Skills: theme-factory", "role": "10 preset themes for styling artifacts" },
+        { "id": "browser-cursor", "type": "mcp", "name": "Browser (Cursor)", "role": "Screenshot and visual testing of built UI" },
+        { "id": "firecrawl", "type": "api", "name": "Firecrawl", "role": "Scrape reference sites for design inspiration" }
+      ],
+      "workflow": [
+        "1. Use Stitch or Figma MCP to generate/import UI mockups",
+        "2. Use Nano Banana for custom asset generation (icons, patterns, diagrams)",
+        "3. Activate UI/UX Pro Max skill for production implementation",
+        "4. Use Context7 for live library docs (React Flow, Tailwind, shadcn)",
+        "5. Build components using 21st.dev library or Anthropic frontend-design",
+        "6. Test with Browser MCP for visual verification"
+      ]
+    },
+
+    "product-logic-backend": {
+      "name": "Product Logic & Backend",
+      "triggerKeyword": "Switch to Backend Mode",
+      "description": "State management, APIs, database operations, server-side logic, architecture",
+      "primary": [
+        { "id": "supabase", "type": "mcp", "name": "Supabase MCP", "role": "Database operations, auth, real-time subscriptions" },
+        { "id": "context7", "type": "mcp", "name": "Context7", "role": "Live docs for Next.js, Supabase, Node.js, Python libraries" },
+        { "id": "serena", "type": "mcp", "name": "Serena", "role": "Semantic code retrieval and editing via LSP — find_symbol, references" },
+        { "id": "superpowers", "type": "framework", "name": "Superpowers", "role": "Brainstorming → planning → TDD → subagent dev → code review" },
+        { "id": "gsd", "type": "framework", "name": "GSD", "role": "Spec-driven development with parallel wave execution" }
+      ],
+      "secondary": [
+        { "id": "anthropic-api", "type": "skill", "name": "Anthropic Skills: claude-api", "role": "Build apps with Claude API / Agent SDK" },
+        { "id": "anthropic-mcp-builder", "type": "skill", "name": "Anthropic Skills: mcp-builder", "role": "Create MCP servers with FastMCP or TypeScript SDK" },
+        { "id": "sequential-thinking", "type": "mcp", "name": "Sequential Thinking MCP", "role": "Structured problem-solving for architecture decisions" },
+        { "id": "memory", "type": "mcp", "name": "Memory MCP", "role": "Persistent knowledge graph across sessions" },
+        { "id": "shopify-dev", "type": "mcp", "name": "Shopify Dev MCP", "role": "Shopify API schemas, GraphQL introspection, Liquid validation" },
+        { "id": "ruflo", "type": "framework", "name": "Ruflo", "role": "Multi-agent swarm orchestration for complex backend tasks" }
+      ],
+      "workflow": [
+        "1. Use Sequential Thinking for architecture planning",
+        "2. Start with Superpowers brainstorming or GSD /gsd:new-project",
+        "3. Use Context7 for accurate library docs before coding",
+        "4. Use Serena for semantic code navigation in large codebases",
+        "5. Use Supabase MCP for database operations",
+        "6. Follow TDD workflow (Superpowers) or wave execution (GSD)",
+        "7. Use Memory MCP to persist decisions across sessions"
+      ]
+    },
+
+    "quality-assurance": {
+      "name": "Quality Assurance & Testing",
+      "triggerKeyword": "Switch to QA Mode",
+      "description": "Edge cases, unit tests, integration tests, debugging, code review, verification",
+      "primary": [
+        { "id": "skill-codex", "type": "skill", "name": "Skill Codex", "role": "Claude + Codex peer review — two AI models audit each other" },
+        { "id": "superpowers-tdd", "type": "skill", "name": "Superpowers: test-driven-development", "role": "RED-GREEN-REFACTOR cycle enforcement" },
+        { "id": "superpowers-review", "type": "skill", "name": "Superpowers: requesting-code-review", "role": "Pre-review checklist, severity-based blocking" },
+        { "id": "superpowers-debug", "type": "skill", "name": "Superpowers: systematic-debugging", "role": "4-phase root cause debugging process" },
+        { "id": "anthropic-testing", "type": "skill", "name": "Anthropic Skills: webapp-testing", "role": "Playwright-based testing, screenshots, browser logs" }
+      ],
+      "secondary": [
+        { "id": "gsd-verify", "type": "skill", "name": "GSD: /gsd:verify-work", "role": "User acceptance testing with auto-diagnosis" },
+        { "id": "gsd-review", "type": "skill", "name": "GSD: /gsd:review", "role": "Cross-AI peer review of current branch" },
+        { "id": "browser-cursor", "type": "mcp", "name": "Browser (Cursor)", "role": "Visual testing and UI verification" },
+        { "id": "sentry", "type": "mcp", "name": "Sentry MCP", "role": "Post-deployment error tracking and Seer AI analysis" },
+        { "id": "superpowers-verify", "type": "skill", "name": "Superpowers: verification-before-completion", "role": "Ensure fix actually resolved the issue" }
+      ],
+      "workflow": [
+        "1. Write tests first (Superpowers TDD: RED → GREEN → REFACTOR)",
+        "2. Run Codex peer review for independent analysis",
+        "3. Use webapp-testing for Playwright-based UI verification",
+        "4. Use Browser MCP for visual screenshot comparison",
+        "5. Request code review (Superpowers or GSD)",
+        "6. Run GSD /gsd:verify-work for acceptance testing",
+        "7. Check Sentry for post-deployment error monitoring"
+      ]
+    },
+
+    "security-hardening": {
+      "name": "Security & Hardening",
+      "triggerKeyword": "Switch to Security Mode",
+      "description": "OWASP scanning, dependency audits, credential detection, prompt injection, CORS, XSS",
+      "primary": [
+        { "id": "railguard", "type": "framework", "name": "RAILGUARD", "role": "8-pillar security analysis: 26 rules, OWASP Top 10, full audit reports" },
+        { "id": "railguard-scan", "type": "trigger", "name": "Security Audit trigger", "role": "Say 'security audit' to run full RAILGUARD scan" }
+      ],
+      "secondary": [
+        { "id": "skill-codex", "type": "skill", "name": "Skill Codex", "role": "Codex peer review for code quality issues that overlap with security" },
+        { "id": "sentry", "type": "mcp", "name": "Sentry MCP", "role": "Post-deployment error and vulnerability tracking" },
+        { "id": "gsd-debug", "type": "skill", "name": "GSD: /gsd:debug", "role": "Systematic debugging of security-related failures" }
+      ],
+      "workflow": [
+        "1. Run RAILGUARD scan: say 'security audit' in any project with rules installed",
+        "2. Review findings by severity: Critical → High → Medium → Low",
+        "3. Use Codex peer review for second-opinion analysis",
+        "4. Fix issues following RAILGUARD remediation guidance",
+        "5. Re-run scan to verify fixes",
+        "6. Set up Sentry MCP for ongoing production monitoring",
+        "7. Run before every PR merge or deployment"
+      ]
+    },
+
+    "game-design-creative": {
+      "name": "Game Design & Creative",
+      "triggerKeyword": "Switch to Creative Mode",
+      "description": "Game mechanics, card art, fantasy assets, generative art, visual storytelling",
+      "primary": [
+        { "id": "nano-banana", "type": "skill", "name": "Nano Banana", "role": "Image generation, icons, patterns, stories, diagrams" },
+        { "id": "fantasy-art-gen", "type": "project", "name": "Fantasy Art Generator", "role": "Batch image generation with YAML style guides for game assets" },
+        { "id": "anthropic-art", "type": "skill", "name": "Anthropic Skills: algorithmic-art", "role": "p5.js generative art with seeded randomness" },
+        { "id": "anthropic-canvas", "type": "skill", "name": "Anthropic Skills: canvas-design", "role": "Visual art in .png and .pdf" }
+      ],
+      "secondary": [
+        { "id": "stitch", "type": "mcp", "name": "Stitch (Google)", "role": "AI mockups for game UI layouts" },
+        { "id": "anthropic-pptx", "type": "skill", "name": "Anthropic Skills: pptx", "role": "Create game design presentations" },
+        { "id": "notebooklm", "type": "skill", "name": "NotebookLM Python", "role": "Research game mechanics and generate summaries" },
+        { "id": "dinner-duel-tools", "type": "project", "name": "Dinner Duel ecosystem", "role": "Card schemas, MCP tools (save_card, validate_card), build workflows" }
+      ],
+      "workflow": [
+        "1. Research game mechanics with NotebookLM or web sources",
+        "2. Design game UI mockups with Stitch",
+        "3. Generate card art and game assets with Fantasy Art Generator or Nano Banana",
+        "4. Create generative art effects with Anthropic algorithmic-art",
+        "5. Build card data with mcp.save_card and validate with mcp.validate_card",
+        "6. Run rebuild-card-index workflow after changes"
+      ]
+    },
+
+    "productivity-automation": {
+      "name": "Productivity & Automation",
+      "triggerKeyword": "Switch to Automation Mode",
+      "description": "Email, calendar, Slack, Jira, workflow automation, n8n, reminders, scheduling",
+      "primary": [
+        { "id": "stride", "type": "framework", "name": "Stride Assistant", "role": "20 skills: email, calendar, Slack, Jira, GitHub, writing, memory, reminders" },
+        { "id": "n8n-skills", "type": "framework", "name": "n8n Skills", "role": "7 skills for building n8n workflows: expressions, patterns, validation, code" },
+        { "id": "vault-mcp", "type": "mcp", "name": "Vault MCP", "role": "Obsidian vault operations: create notes, search, manage tasks" }
+      ],
+      "secondary": [
+        { "id": "memory", "type": "mcp", "name": "Memory MCP", "role": "Persistent knowledge graph for cross-session recall" },
+        { "id": "shopify-dev", "type": "mcp", "name": "Shopify Dev MCP", "role": "Shopify API for e-commerce automation" },
+        { "id": "notebooklm", "type": "skill", "name": "NotebookLM Python", "role": "Research automation, podcast generation, quiz creation" },
+        { "id": "anthropic-docs", "type": "skill", "name": "Anthropic Skills: doc-coauthoring", "role": "Structured documentation workflow" },
+        { "id": "anthropic-docx", "type": "skill", "name": "Anthropic Skills: docx/pptx/xlsx", "role": "Document generation (Word, PowerPoint, Excel)" },
+        { "id": "ruflo", "type": "framework", "name": "Ruflo", "role": "Multi-agent swarm orchestration for complex automation" }
+      ],
+      "workflow": [
+        "1. Use Stride for daily planning, email triage, Slack summaries",
+        "2. Build automation workflows with n8n Skills",
+        "3. Use Vault MCP to manage project tasks and search notes",
+        "4. Use Memory MCP to persist preferences across sessions",
+        "5. Generate reports with Anthropic docx/pptx/xlsx skills",
+        "6. Use NotebookLM for research pipelines and content generation"
+      ]
+    },
+
+    "knowledge-management": {
+      "name": "Knowledge Management",
+      "triggerKeyword": "Switch to Knowledge Mode",
+      "description": "Obsidian vaults, note-taking, wiki-links, project tracking, thinking, research",
+      "primary": [
+        { "id": "vault-mcp", "type": "mcp", "name": "Vault MCP", "role": "8 tools: create-note, read-note, search-vault, list-projects, add-task, complete-task, triage-inbox, get-project-overview" },
+        { "id": "sequential-thinking", "type": "mcp", "name": "Sequential Thinking MCP", "role": "Structured step-by-step reasoning with revision and branching" },
+        { "id": "memory", "type": "mcp", "name": "Memory MCP", "role": "Persistent entity-relation knowledge graph" }
+      ],
+      "secondary": [
+        { "id": "notebooklm", "type": "skill", "name": "NotebookLM Python", "role": "Create notebooks from sources, generate summaries and podcasts" },
+        { "id": "context7", "type": "mcp", "name": "Context7", "role": "Live documentation for any library" },
+        { "id": "stride-obsidian", "type": "skill", "name": "Stride Assistant: obsidian", "role": "Daily notes, task management, Google Tasks sync" },
+        { "id": "anthropic-coauthoring", "type": "skill", "name": "Anthropic Skills: doc-coauthoring", "role": "Co-author documentation and specs" }
+      ],
+      "workflow": [
+        "1. Use Vault MCP list-projects to see current state of all projects",
+        "2. Use search-vault to find relevant notes across both vaults",
+        "3. Use Sequential Thinking for complex planning and analysis",
+        "4. Create or update notes with create-note and add-task",
+        "5. Use triage-inbox to process inbox items",
+        "6. Use Memory MCP for cross-session knowledge persistence",
+        "7. Use NotebookLM to generate research summaries from vault content"
+      ],
+      "vaultPaths": {
+        "builder-lab": {
+          "root": "~/Builder-Lab/",
+          "projects": "~/Builder-Lab/projects/",
+          "inbox": "~/Builder-Lab/inbox/",
+          "diary": "~/Builder-Lab/personal/diary/",
+          "learning": "~/Builder-Lab/learning/",
+          "access": "full-read-write"
+        },
+        "netflix-brain": {
+          "root": "~/Netflix-Brain/",
+          "projects": "~/Netflix-Brain/01_Projects/",
+          "inbox": "~/Netflix-Brain/00_Inbox/",
+          "dealContext": "~/Netflix-Brain/10_Deal-Context/",
+          "productionSensitive": "~/Netflix-Brain/20_Production-Sensitive/",
+          "access": "read-all, write-restricted (10_Deal-Context and 20_Production-Sensitive are read-only)"
+        }
+      }
+    }
+  },
+
+  "godot-game-dev": {
+      "name": "Godot Game Dev",
+      "triggerKeyword": "Switch to Godot Mode",
+      "description": "Godot engine development — GDScript, scenes, nodes, signals, shaders, game logic, asset integration, live testing",
+      "primary": [
+        { "id": "godot-mcp", "type": "mcp", "name": "Godot MCP", "role": "149 tools for AI-driven Godot: runtime eval, node manipulation, signals, animation, headless scenes" },
+        { "id": "godogen", "type": "skill", "name": "Godogen", "role": "Build complete Godot 4 projects from descriptions. Custom GDScript expertise for 850+ classes" },
+        { "id": "godot-runtime-bridge", "type": "skill", "name": "Godot Runtime Bridge", "role": "Launch games, observe screenshots, control gameplay, edit code, verify changes live" },
+        { "id": "context7", "type": "mcp", "name": "Context7", "role": "Live Godot/GDScript docs — 'use library /godotengine/godot'" }
+      ],
+      "secondary": [
+        { "id": "fantasy-art-gen", "type": "project", "name": "Fantasy Art Generator", "role": "Batch game asset generation with YAML style guides" },
+        { "id": "nano-banana", "type": "skill", "name": "Nano Banana", "role": "Icons, patterns, diagrams, visual stories for game assets" },
+        { "id": "superpowers", "type": "framework", "name": "Superpowers", "role": "TDD for game logic, brainstorming for game design" },
+        { "id": "gsd", "type": "framework", "name": "GSD", "role": "Spec-driven development from PRD/tech specs" },
+        { "id": "skill-codex", "type": "skill", "name": "Skill Codex", "role": "Claude + Codex peer review of game code" },
+        { "id": "vault-mcp", "type": "mcp", "name": "Vault MCP", "role": "Access Card-Game vault for specs, PRD, and game design docs" }
+      ],
+      "workflow": [
+        "1. Load game specs from Card-Game vault via Vault MCP",
+        "2. Use Context7 for Godot/GDScript documentation ('use library /godotengine/godot')",
+        "3. Use Godogen skills for GDScript-aware code generation (850+ class coverage)",
+        "4. Use Godot MCP for runtime node manipulation, signal management, and scene control",
+        "5. Use Godot Runtime Bridge to launch, screenshot, and verify gameplay live",
+        "6. Use Fantasy Art Generator or Nano Banana for game assets",
+        "7. Use Superpowers TDD for game logic testing",
+        "8. Use Skill Codex for peer review before commits"
+      ]
+    }
+  },
+
+  "research-experimentation": {
+      "name": "Research & Experimentation",
+      "triggerKeyword": "Switch to Research Mode",
+      "description": "Autonomous research, ML experimentation, knowledge discovery, iterative improvement",
+      "primary": [
+        { "id": "autoresearch", "type": "project", "name": "AutoResearch", "role": "Autonomous AI research agent — modify code, train, evaluate, iterate overnight" },
+        { "id": "notebooklm", "type": "skill", "name": "NotebookLM Python", "role": "Research automation, source ingestion, AI-generated summaries" },
+        { "id": "sequential-thinking", "type": "mcp", "name": "Sequential Thinking MCP", "role": "Structured multi-step reasoning with revision" },
+        { "id": "context7", "type": "mcp", "name": "Context7", "role": "Live documentation for any library under research" }
+      ],
+      "secondary": [
+        { "id": "openspace", "type": "project", "name": "OpenSpace", "role": "Self-evolving skills — experiments improve future experiments" },
+        { "id": "memory", "type": "mcp", "name": "Memory MCP", "role": "Persist research findings across sessions" },
+        { "id": "vault-mcp", "type": "mcp", "name": "Vault MCP", "role": "Store research notes in Obsidian" }
+      ],
+      "workflow": [
+        "1. Define research question using Sequential Thinking",
+        "2. Use NotebookLM to ingest sources and generate summaries",
+        "3. Use AutoResearch for autonomous code experimentation",
+        "4. Use Context7 for live library documentation during experiments",
+        "5. Use Memory MCP to persist findings across sessions",
+        "6. Use Vault MCP to write research notes to Obsidian"
+      ]
+    },
+
+    "multi-agent-coordination": {
+      "name": "Multi-Agent Coordination",
+      "triggerKeyword": "Switch to Multi-Agent Mode",
+      "description": "Multi-agent swarms, inter-agent communication, self-evolving skills, software CLI generation",
+      "primary": [
+        { "id": "claude-peers", "type": "mcp", "name": "Claude Peers MCP", "role": "Ad-hoc messaging between Claude Code instances across projects" },
+        { "id": "ruflo", "type": "framework", "name": "Ruflo", "role": "Multi-agent swarm orchestration for Claude" },
+        { "id": "openspace", "type": "project", "name": "OpenSpace", "role": "Self-evolving skills — one agent learns, all agents benefit" },
+        { "id": "cli-anything", "type": "project", "name": "CLI-Anything", "role": "Make any software agent-native with auto-generated CLIs" }
+      ],
+      "secondary": [
+        { "id": "google-workspace-cli", "type": "project", "name": "Google Workspace CLI", "role": "100+ agent skills for Drive, Gmail, Calendar, Sheets" },
+        { "id": "gsd", "type": "framework", "name": "GSD", "role": "Spec-driven multi-phase development with wave execution" },
+        { "id": "vercel-skills", "type": "platform", "name": "Vercel Skills CLI", "role": "Universal skill installer across 39+ agents" }
+      ],
+      "workflow": [
+        "1. Use Claude Peers to coordinate across multiple Claude sessions",
+        "2. Use Ruflo for multi-agent swarm orchestration",
+        "3. Use OpenSpace to evolve and share skills across agents",
+        "4. Use CLI-Anything to make target software agent-controllable",
+        "5. Use Google Workspace CLI for team productivity (Drive, Gmail, Calendar)",
+        "6. Use Vercel Skills CLI to install/share skills across all agents"
+      ]
+    },
+
+  "globalTools": {
+    "description": "Tools available in ALL workspaces regardless of mode",
+    "tools": [
+      { "id": "context7", "name": "Context7", "role": "Live library documentation — add 'use context7' to any prompt" },
+      { "id": "vault-mcp", "name": "Vault MCP", "role": "Obsidian vault access — always available for note/task operations" },
+      { "id": "memory", "name": "Memory MCP", "role": "Persistent cross-session memory" },
+      { "id": "git-github", "name": "Git + GitHub CLI", "role": "Version control and repo management" },
+      { "id": "bootstrap", "name": "Project Bootstrap", "role": "bash ~/Builder-Lab/scripts/bootstrap-project.sh --with-railguard" },
+      { "id": "vercel-skills", "name": "Vercel Skills CLI", "role": "npx skills add/find/update/remove — universal skill installer" }
+    ]
+  },
+
+  "projectBootstrap": {
+    "command": "bash ~/Builder-Lab/scripts/bootstrap-project.sh --with-railguard",
+    "creates": [
+      ".cursor/rules/00-project-bootstrap.mdc — ecosystem context",
+      ".cursor/rules/*.mdc — 26 RAILGUARD security rules (with --with-railguard flag)"
+    ],
+    "activates": [
+      "Context7 (global MCP, always available)",
+      "RAILGUARD (requires rules in .cursor/rules/)",
+      "Superpowers (after /add-plugin superpowers)",
+      "Codex peer review (codex CLI installed globally)"
+    ]
+  }
+}
